@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLADE &amp; CO — барбершоп</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0c; --panel:rgba(20,20,24,.72); --line:rgba(201,162,75,.25);
+    --text:#e9e4da; --muted:#9a948a; --gold:#c9a24b; --gold2:#e6c97a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,sans-serif;line-height:1.6;overflow-x:hidden}
+  #bg{position:fixed;inset:0;z-index:0;width:100%;height:100%;display:block}
+  main,header,footer{position:relative;z-index:1}
+  header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;
+    padding:18px 5vw;background:linear-gradient(#0a0a0cdd,transparent)}
+  .logo{font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.18em;color:var(--gold2)}
+  nav a{color:var(--text);text-decoration:none;margin-left:26px;font-size:.9rem;opacity:.8;transition:.2s}
+  nav a:hover{opacity:1;color:var(--gold2)}
+  section{padding:110px 5vw;max-width:1100px;margin:0 auto}
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:none;padding-top:120px}
+  .hero .in{max-width:560px}
+  .eyebrow{color:var(--gold);letter-spacing:.35em;font-size:.75rem;text-transform:uppercase;margin-bottom:18px}
+  h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;font-weight:700}
+  h1 em{color:var(--gold2);font-style:normal}
+  .lead{color:var(--muted);margin:22px 0 34px;font-size:1.05rem;max-width:460px}
+  .btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#15110a;border:0;cursor:pointer;
+    padding:15px 34px;border-radius:2px;font-weight:600;letter-spacing:.08em;text-decoration:none;font-size:.9rem;transition:.25s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,162,75,.25)}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+  h2{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:10px}
+  .sub{color:var(--muted);margin-bottom:42px}
+  .glass{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:6px}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{padding:26px;transition:.25s}
+  .card:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .card .price{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--gold2);margin-top:10px}
+  .card small{color:var(--muted)}
+  .master{padding:26px;text-align:center}
+  .avatar{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;
+    font-family:'Playfair Display',serif;font-size:2rem;color:#15110a;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+  /* booking */
+  .book{padding:34px}
+  .step{margin-bottom:26px}
+  .step>label{display:block;color:var(--gold);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:10px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:10px 18px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--text);
+    cursor:pointer;font:inherit;font-size:.92rem;transition:.2s}
+  .chip:hover{border-color:var(--gold)}
+  .chip.on{background:var(--gold);color:#15110a;border-color:var(--gold);font-weight:600}
+  input{width:100%;padding:13px 14px;background:#0f0f12;border:1px solid var(--line);color:var(--text);border-radius:2px;font:inherit;color-scheme:dark}
+  input:focus{outline:none;border-color:var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:600px){.row{grid-template-columns:1fr}nav{display:none}}
+  #msg{margin-top:18px;min-height:24px}
+  .ok{color:#8fd19e}.err{color:#e58a8a}
+  .muted{color:var(--muted)}
+  footer{padding:50px 5vw;text-align:center;color:var(--muted);border-top:1px solid var(--line);font-size:.88rem;
+    background:#0a0a0c}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<header>
+  <div class="logo" id="logo">BLADE &amp; CO</div>
+  <nav><a href="#services">Услуги</a><a href="#masters">Мастера</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="in">
+      <div class="eyebrow">Barbershop · с 2015</div>
+      <h1>Точность в каждом <em>движении</em></h1>
+      <p class="lead">Стрижки, борода и королевское бритьё. Классическое мастерство и атмосфера, в которую хочется возвращаться.</p>
+      <a class="btn" href="#booking">ЗАПИСАТЬСЯ ОНЛАЙН</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Услуги</h2><p class="sub">Прозрачные цены, без доплат.</p>
+    <div class="grid" id="serviceGrid"></div>
+  </section>
+
+  <section id="masters">
+    <h2>Мастера</h2><p class="sub">Выбирайте того, кому доверяете.</p>
+    <div class="grid" id="masterGrid"></div>
+  </section>
+
+  <section id="booking">
+    <h2>Онлайн-запись</h2><p class="sub">Займёт меньше минуты. Мастер получит уведомление сразу.</p>
+    <div class="glass book">
+      <div class="step"><label>1. Услуга</label><div class="chips" id="svcChips"></div></div>
+      <div class="step"><label>2. Мастер</label><div class="chips" id="mstChips"></div></div>
+      <div class="step"><label>3. Дата</label><input type="date" id="date"></div>
+      <div class="step"><label>4. Время</label><div class="chips" id="timeChips"><span class="muted">Сначала выберите мастера и дату</span></div></div>
+      <div class="step row">
+        <div><label style="display:block;color:var(--gold);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:10px">Имя</label><input id="name" placeholder="Как вас зовут" maxlength="60"></div>
+        <div><label style="display:block;color:var(--gold);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;margin-bottom:10px">Телефон</label><input id="phone" placeholder="+353 ..." inputmode="tel" maxlength="25"></div>
+      </div>
+      <button class="btn" id="submit">ЗАПИСАТЬСЯ</button>
+      <div id="msg"></div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <h2>Контакты</h2>
+    <p class="sub">Демо-данные: замените на реальные при адаптации под салон.</p>
+    <div class="grid">
+      <div class="glass card"><small>Адрес</small><p>ул. Примерная, 12</p></div>
+      <div class="glass card"><small>Часы работы</small><p>Ежедневно 10:00 — 20:00</p></div>
+      <div class="glass card"><small>Телефон</small><p>+000 000 000 000</p></div>
+    </div>
+  </section>
+</main>
+<footer>© BLADE &amp; CO · демо-версия сайта</footer>
+
+<script>
+/* ---------- запись ---------- */
+const $ = s => document.querySelector(s);
+const state = {service:null, master:null, time:null};
+const dateEl = $('#date');
+const today = new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
+dateEl.min = today.toISOString().slice(0,10);
+
+function chips(el, items, key, onPick){
+  el.innerHTML = '';
+  items.forEach(it=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='chip'; b.textContent=it.label;
+    b.onclick=()=>{ state[key]=it.value; [...el.children].forEach(c=>c.classList.remove('on')); b.classList.add('on'); onPick&&onPick(); };
+    el.appendChild(b);
+  });
+}
+
+async function loadSlots(){
+  const box = $('#timeChips'); state.time=null;
+  if(!state.master || !dateEl.value){ box.innerHTML='<span class="muted">Сначала выберите мастера и дату</span>'; return; }
+  const r = await fetch(`/api/slots?date=${dateEl.value}&master=${encodeURIComponent(state.master)}`);
+  const {free} = await r.json();
+  if(!free.length){ box.innerHTML='<span class="muted">На этот день свободного времени нет</span>'; return; }
+  chips(box, free.map(t=>({label:t,value:t})), 'time');
+}
+
+async function init(){
+  const cfg = await (await fetch('/api/config')).json();
+  $('#logo').textContent = cfg.salon;
+  $('#serviceGrid').innerHTML = cfg.services.map(s=>
+    `<div class="glass card"><h3>${s.name}</h3><small>${s.minutes} мин</small><div class="price">${s.price} €</div></div>`).join('');
+  $('#masterGrid').innerHTML = cfg.masters.map(m=>
+    `<div class="glass master"><div class="avatar">${m[0]}</div><h3>${m}</h3><small class="muted">Барбер</small></div>`).join('');
+  chips($('#svcChips'), cfg.services.map(s=>({label:`${s.name} · ${s.price} €`,value:s.id})), 'service');
+  chips($('#mstChips'), cfg.masters.map(m=>({label:m,value:m})), 'master', loadSlots);
+}
+dateEl.addEventListener('change', loadSlots);
+
+$('#submit').onclick = async ()=>{
+  const msg = $('#msg'); msg.className=''; msg.textContent='';
+  const name=$('#name').value.trim(), phone=$('#phone').value.trim();
+  if(!state.service||!state.master||!dateEl.value||!state.time||name.length<2||phone.length<6){
+    msg.className='err'; msg.textContent='Заполните все шаги: услуга, мастер, дата, время, имя и телефон.'; return;
+  }
+  const btn=$('#submit'); btn.disabled=true;
+  try{
+    const r = await fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({service:state.service,master:state.master,date:dateEl.value,time:state.time,name,phone})});
+    const data = await r.json();
+    if(!r.ok) throw new Error(data.detail||'Ошибка');
+    msg.className='ok'; msg.textContent=`Готово! Вы записаны на ${dateEl.value} в ${state.time}. Мастер ${state.master} уже получил уведомление.`;
+    $('#name').value=''; $('#phone').value=''; loadSlots();
+  }catch(e){
+    msg.className='err'; msg.textContent=e.message; loadSlots();
+  }finally{ btn.disabled=false; }
+};
+init();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+/* ---------- 3D ножницы ---------- */
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+try{
+  const canvas = document.getElementById('bg');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = .9;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+
+  const camera = new THREE.PerspectiveCamera(40, 1, .1, 100);
+  camera.position.set(0,0,11);
+
+  const gold = new THREE.PointLight(0xc9a24b, 60, 30); gold.position.set(-4,3,5); scene.add(gold);
+  const cold = new THREE.PointLight(0x6f8fff, 25, 30); cold.position.set(5,-3,4); scene.add(cold);
+
+  const steel = new THREE.MeshStandardMaterial({color:0xcfd3d8, metalness:1, roughness:.22});
+  const goldMat = new THREE.MeshStandardMaterial({color:0xc9a24b, metalness:1, roughness:.3});
+
+  function half(zOff){
+    const g = new THREE.Group();
+    const s = new THREE.Shape();
+    s.moveTo(-1.5,0); s.lineTo(3.9,0); s.lineTo(.2,.24); s.lineTo(-.3,.26); s.lineTo(-1.5,.14); s.closePath();
+    const geo = new THREE.ExtrudeGeometry(s,{depth:.06,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2});
+    geo.translate(0,0,-.03);
+    const blade = new THREE.Mesh(geo, steel); g.add(blade);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(.62,.1,24,64), goldMat);
+    ring.position.set(-2.05,-.28,0); ring.scale.set(1,.85,1.1); g.add(ring);
+    g.position.z = zOff;
+    return g;
+  }
+  const A = half(.05), B = half(-.05);
+  B.scale.y = -1; // зеркальная половина
+  const pivot = new THREE.Group(); pivot.add(A,B);
+  const screw = new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.34,32), goldMat);
+  screw.rotation.x = Math.PI/2; pivot.add(screw);
+
+  const rig = new THREE.Group(); rig.add(pivot); rig.position.set(2.2,0,0);
+  rig.rotation.set(.25,-.5,-.35);
+  scene.add(rig);
+
+  let mx=0, my=0, scroll=0;
+  addEventListener('pointermove', e=>{ mx=e.clientX/innerWidth-.5; my=e.clientY/innerHeight-.5; });
+  addEventListener('scroll', ()=>{ scroll = scrollY/Math.max(1,document.body.scrollHeight-innerHeight); });
+
+  function resize(){
+    const w=innerWidth,h=innerHeight;
+    renderer.setSize(w,h,false); camera.aspect=w/h;
+    // на узких экранах уводим ножницы в центр и делаем меньше
+    const narrow = w<800;
+    rig.position.x = narrow ? 0 : 2.4; rig.position.y = narrow ? 2.2 : 0;
+    rig.scale.setScalar(narrow ? .55 : .95);
+    camera.updateProjectionMatrix();
+  }
+  addEventListener('resize', resize); resize();
+
+  const clock = new THREE.Clock();
+  let cur = 0;
+  renderer.setAnimationLoop(()=>{
+    const t = clock.getElapsedTime();
+    // режущее движение: открываются/смыкаются, scroll добавляет раскрытие
+    const target = .14 + (Math.sin(t*1.1)*.5+.5)*.34 + scroll*.5;
+    cur += (target-cur)*.08;
+    A.rotation.z = cur; B.rotation.z = -cur;
+    rig.rotation.y += ((-.5 + mx*.9) - rig.rotation.y)*.05;
+    rig.rotation.x += ((.25 + my*.6) - rig.rotation.x)*.05;
+    rig.rotation.z = -.35 + scroll*1.2;
+    rig.position.y += ((window.innerWidth<800?2.2:0) + Math.sin(t*.7)*.15 - rig.position.y)*.05;
+    renderer.render(scene,camera);
+  });
+}catch(e){ console.warn('3D недоступно:', e); }
+</script>
+</body>
+</html>
